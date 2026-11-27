@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="shortcut icon" href="/images/icon/todo-list-icon.jpg" type="image/x-icon">
+</head>
+<body>
+
+    <!-- main -->
+    <main>
+        <h1>To-Do Lists</h1>
+
+        <!-- Add Task -->
+        <div class="add-task">
+            <label for="task-input" class="visually-hidden">New Task</label>
+            <input type="text" id="task-input" placeholder="Add a new task">
+            <button type="button" id="add-btn">Add</button>
+        </div>
+
+        <!-- Search -->
+        <label for="search-list" class="visually-hidden">Search Tasks</label>
+        <input type="search" id="search-list" placeholder="Search Tasks">
+
+        <!-- Check all + Delete selected -->
+        <div class="check-all-delete">
+            <label for="check-all-button" class="visually-hidden">Select all tasks</label>
+            <input type="checkbox" id="check-all-button">
+            <button type="button" id="delete-selected-button">Delete Selected</button>
+        </div>
+
+        <!-- lists -->
+        <ul id="task-list"></ul>
+    </main>
+
+    <!-- Delete confirmation modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <h2 id="modal-title">Delete selected tasks?</h2>
+            <p>This can't be undone.</p>
+            <div class="modal-actions">
+                <button type="button" id="modal-cancel" class="btn-secondary">Cancel</button>
+                <button type="button" id="modal-confirm">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- script -->
+    <script src="/script.js"></script>
+
+</body>
+</html>
