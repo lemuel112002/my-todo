@@ -1,57 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To-Do List</title>
-    <link rel="stylesheet" href="/style.css">
-    <link rel="shortcut icon" href="/images/icon/todo-list-icon.jpg" type="image/x-icon">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Digital Clock</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="/images/icon/digital-clock-icon.jpg" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="d-flex align-items-center justify-content-center p-3">
 
     <!-- main -->
-    <main>
-        <h1>To-Do Lists</h1>
+    <main class="clock-panel shadow-lg p-4 p-md-5 text-center">
+        <p class="clock-date mb-3" id="date" aria-live="off">&nbsp;</p>
 
-        <!-- Add Task -->
-        <div class="add-task">
-            <label for="task-input" class="visually-hidden">New Task</label>
-            <input type="text" id="task-input" placeholder="Add a new task">
-            <button type="button" id="add-btn">Add</button>
+        <div class="d-flex align-items-baseline justify-content-center gap-2 gap-md-3" role="timer" aria-label="Current time">
+            <div class="clock-time" id="time">--:--:--</div>
+            <div class="clock-period" id="period"></div>
         </div>
 
-        <!-- Search -->
-        <label for="search-list" class="visually-hidden">Search Tasks</label>
-        <input type="search" id="search-list" placeholder="Search Tasks">
+        <p class="clock-date mt-3 mb-4" id="zone">&nbsp;</p>
 
-        <!-- Check all + Delete selected -->
-        <div class="check-all-delete">
-            <label for="check-all-button" class="visually-hidden">Select all tasks</label>
-            <input type="checkbox" id="check-all-button">
-            <button type="button" id="delete-selected-button">Delete Selected</button>
-        </div>
-
-        <!-- lists -->
-        <ul id="task-list"></ul>
-    </main>
-
-    <!-- Delete confirmation modal -->
-    <div class="modal-overlay" id="modal-overlay">
-        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <h2 id="modal-title">Delete selected tasks?</h2>
-            <p>This can't be undone.</p>
-            <div class="modal-actions">
-                <button type="button" id="modal-cancel" class="btn-secondary">Cancel</button>
-                <button type="button" id="modal-confirm">Delete</button>
+        <div class="d-flex flex-wrap justify-content-center gap-3 pt-3 border-top">
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="toggle24">
+                <label class="form-check-label" for="toggle24">24-hour format</label>
+            </div>
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="toggleSeconds" checked>
+                <label class="form-check-label" for="toggleSeconds">Show seconds</label>
+            </div>
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="toggleTheme" checked>
+                <label class="form-check-label" for="toggleTheme">Dark mode</label>
             </div>
         </div>
-    </div>
-
-    <!-- Notification -->
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
 
     <!-- script -->
-    <script src="/script.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
 </body>
 </html>
